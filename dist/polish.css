@@ -1,0 +1,311 @@
+/* Temiya final polish — existing visual language is intentionally preserved. */
+.hero-photo::after {
+  background:
+    linear-gradient(180deg, rgba(12, 10, 8, .16) 0%, transparent 42%, rgba(17, 13, 10, .34) 100%),
+    linear-gradient(90deg, rgba(20, 15, 11, .22) 0%, transparent 58%);
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #071412;
+}
+
+.hero-photo > img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.hero h1 {
+  color: #f2eadb;
+  text-shadow: 0 1px 12px rgba(12, 9, 7, .16);
+}
+
+.site-header {
+  transition: background-color .3s ease, color .3s ease;
+}
+
+.site-header.scrolled {
+  color: var(--ink);
+  background: rgba(241, 236, 226, .94);
+  mix-blend-mode: normal;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.site-header.scrolled .header-brand img {
+  mix-blend-mode: multiply;
+}
+
+.early-reservation {
+  width: min(calc(100% - 48px), 900px);
+  margin: 0 auto 10px;
+  padding: 22px 18px;
+  border-top: 1px solid rgba(169, 40, 45, .28);
+  border-bottom: 1px solid rgba(169, 40, 45, .28);
+  border-left: 2px solid var(--red);
+  background: rgba(169, 40, 45, .055);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.early-reservation > span {
+  color: var(--red);
+  font: 400 12px "Cormorant Garamond", serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.early-reservation a {
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  font: 400 15px "Noto Serif JP", serif;
+  letter-spacing: .06em;
+  text-decoration: none;
+}
+
+.early-reservation b {
+  color: var(--red);
+  font: 400 18px/1 "Cormorant Garamond", serif;
+}
+
+.product-list > .early-reservation {
+  margin: 0 auto;
+}
+
+.product-list {
+  gap: 82px;
+}
+
+.product > div:last-child {
+  min-width: 0;
+}
+
+.product h3 {
+  overflow-wrap: anywhere;
+}
+
+.product-photo,
+.product-photo--30,
+.product-photo--48,
+.product-photo--special,
+.product-photo--8 {
+  width: 100%;
+  height: min(118vw, 570px);
+  aspect-ratio: auto;
+  justify-self: center;
+  background: #e8e0d4;
+}
+
+.product-photo--30 img,
+.product-photo--special img,
+.product-photo--8 img,
+.product-photo--48 img {
+  object-position: center;
+  object-fit: contain;
+}
+
+.product-photo--30 img,
+.product-photo--special img,
+.product-photo--8 img {
+  object-fit: contain;
+}
+
+.process-strip figure {
+  min-width: 0;
+}
+
+.process-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 38px;
+  overflow: visible;
+  scroll-snap-type: none;
+}
+
+.process-photo {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 8.75;
+}
+
+.process-photo img {
+  object-position: center bottom;
+}
+
+.process-photo--sear img {
+  object-position: left bottom;
+}
+
+.handwork-note {
+  max-width: 980px;
+  margin: 58px auto 0;
+  color: #bcb6ac;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.about {
+  padding-bottom: 72px;
+}
+
+.about .portrait {
+  height: min(92vw, 520px);
+}
+
+.about .portrait img {
+  object-position: center 58%;
+}
+
+.products {
+  padding-top: 72px;
+  padding-bottom: 56px;
+}
+
+.handwork {
+  padding-top: 72px;
+}
+
+.shop {
+  padding-top: 88px;
+  padding-bottom: 88px;
+}
+
+.shop-grid {
+  gap: 28px;
+}
+
+.shop-notice {
+  margin: 24px 0 0;
+  color: var(--ink);
+  font: 300 14px/2 "Noto Serif JP", serif;
+  letter-spacing: .03em;
+}
+
+.shop-photo {
+  height: 52vw;
+  min-height: 180px;
+  max-height: 260px;
+}
+
+.reveal {
+  transition-duration: .55s;
+}
+
+.no-break {
+  white-space: nowrap;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 1px solid var(--red);
+  outline-offset: 5px;
+}
+
+@media (max-width: 420px) {
+  .hero-photo > img {
+    position: absolute;
+    left: 50%;
+    top: 43%;
+    width: 122%;
+    max-width: none;
+    height: auto;
+    transform: translate(-50%, -50%);
+  }
+
+  .hero h1 {
+    left: 24px;
+    bottom: 17vh;
+    max-width: calc(100% - 54px);
+    font-size: clamp(25px, 7.2vw, 30px);
+    letter-spacing: .12em;
+  }
+
+  .handwork-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 22px;
+  }
+}
+
+@media (min-width: 760px) {
+  .early-reservation {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 26px 20px;
+  }
+
+  .product-list {
+    gap: 104px;
+  }
+
+  .product-photo--30,
+  .product-photo--special,
+  .product-photo--8 {
+    max-height: none;
+  }
+
+  .product-photo,
+  .product-photo--30,
+  .product-photo--48,
+  .product-photo--special,
+  .product-photo--8 {
+    height: 620px;
+  }
+
+  .process-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .process-photo {
+    height: auto;
+    max-height: none;
+  }
+
+  .handwork-note {
+    margin-top: 68px;
+    text-align: right;
+  }
+
+  .about {
+    padding-bottom: 100px;
+  }
+
+  .about .portrait {
+    height: 560px;
+  }
+
+  .products {
+    padding-top: 110px;
+    padding-bottom: 100px;
+  }
+
+  .handwork {
+    padding-top: 120px;
+  }
+
+  .shop {
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+
+  .shop-grid {
+    gap: clamp(42px, 6vw, 72px);
+  }
+
+  .shop-photo {
+    height: 360px;
+    min-height: 0;
+    max-height: 360px;
+  }
+}

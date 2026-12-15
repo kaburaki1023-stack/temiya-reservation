@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f1ece2" />
+  <meta name="description" content="沖縄の押し寿司専門店 Temiya。誰かへの手土産に、少し特別な寿司を。" />
+  <title>Temiya｜沖縄の押し寿司専門店</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site.css" />
+  <link rel="stylesheet" href="./polish.css" />
+</head>
+<body>
+  <div class="intro" id="intro" aria-hidden="true">
+    <img src="./assets/temiya-logo.jpg" alt="" />
+  </div>
+
+  <header class="site-header">
+    <a class="header-brand" href="#top" aria-label="Temiya トップへ">
+      <img src="./assets/temiya-logo.jpg" alt="" />
+      <span>Temiya</span>
+    </a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr-only">メニューを開く</span></button>
+    <nav id="menu" aria-label="ページ内メニュー">
+      <a href="#about">Temiya</a><a href="#products">Products</a><a href="#handwork">Handwork</a><a href="#shop">Shop</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="photo-slot hero-photo" data-image-key="hero-aburi"><img src="./assets/uploads/hero/hero-sushi.jpg" alt="Temiyaの炙り押し寿司" /></div>
+      <h1>一口が、記憶になる。</h1>
+      <span class="scroll-mark" aria-hidden="true">SCROLL</span>
+    </section>
+
+    <section class="about section" id="about">
+      <div class="section-label reveal"><span>01</span> Temiya</div>
+      <div class="about-grid">
+        <div class="photo-slot portrait reveal" data-image-key="about-hands"><img src="./assets/uploads/about/about-handwork.jpg" alt="押し型を使って押し寿司を作る手元" /></div>
+        <div class="about-copy reveal">
+          <h2>大切な人へ、大切な人と。</h2>
+        </div>
+      </div>
+    </section>
+
+    <section class="products section" id="products">
+      <div class="section-label reveal"><span>02</span> Products</div>
+      <div class="product-list">
+        <article class="product product--portrait reveal"><div class="photo-slot product-photo product-photo--30" data-image-key="product-30"><img src="./assets/uploads/products/IMG_4484.JPG" alt="寿司オードブル30貫" /></div><div><small>01</small><h3>寿司オードブル30貫</h3><p>集う日の食卓に、彩りを。</p></div></article>
+        <article class="product reverse reveal"><div class="photo-slot product-photo product-photo--48" data-image-key="product-48"><img src="./assets/uploads/products/IMG_4757-web.jpg" alt="押し寿司とロール寿司48貫の盛り合わせ" /></div><div><small>02</small><h3>押し寿司&amp;ロール寿司<span class="no-break">48貫</span></h3><p>押し寿司とロール寿司をひと箱に。</p></div></article>
+        <aside class="early-reservation reveal" aria-label="ご予約・事前注文">
+          <span>Reservation</span>
+          <a href="./reservation.html">予約・事前注文 <b aria-hidden="true">→</b></a>
+        </aside>
+        <article class="product product--portrait reveal"><div class="photo-slot product-photo product-photo--special" data-image-key="product-special"><img src="./assets/uploads/products/IMG_4483.JPG" alt="Temiya特製オードブル" /></div><div><small>03</small><h3>Temiya特製オードブル</h3><p>大切な席を、ひとつ華やかに。</p></div></article>
+        <article class="product reverse product--portrait reveal"><div class="photo-slot product-photo product-photo--8" data-image-key="product-8"><img src="./assets/uploads/products/IMG_3085-web.jpg" alt="Temiyaの押し寿司8貫セット" /></div><div><small>04</small><h3>押し寿司8貫セット</h3><p>手土産にも、いつもの食卓にも。</p></div></article>
+      </div>
+    </section>
+
+    <section class="handwork section" id="handwork">
+      <div class="section-label reveal"><span>03</span> Handwork</div>
+      <div class="handwork-heading reveal"><h2>旨みを、ひとつに。</h2></div>
+      <div class="process-strip">
+        <figure class="reveal"><div class="photo-slot process-photo process-photo--cut" data-image-key="process-cut"><img src="./assets/uploads/process/process-cut.jpg" alt="包丁で押し寿司を切る工程" /></div><figcaption>Cut</figcaption></figure>
+        <figure class="reveal"><div class="photo-slot process-photo process-photo--sear" data-image-key="process-sear"><img src="./assets/uploads/process/process-sear.jpg" alt="バーナーで押し寿司を炙る工程" /></div><figcaption>Sear</figcaption></figure>
+      </div>
+      <p class="handwork-note reveal">押す。炙る。切る。仕上げる。<br>ひとつずつ、丁寧に。</p>
+    </section>
+
+    <section class="shop section" id="shop">
+      <div class="section-label reveal"><span>04</span> Shop</div>
+      <div class="shop-grid">
+        <div class="photo-slot shop-photo reveal" data-image-key="shop-exterior"><span>店舗写真</span></div>
+        <div class="shop-info reveal">
+          <h2>Temiya</h2>
+          <p class="shop-notice">完全予約制（事前注文のみ）。<br>店頭での一般販売は行っていません。</p>
+          <dl>
+            <div><dt>Address</dt><dd>住所準備中</dd></div>
+            <div><dt>Pickup</dt><dd>受取時間 11:00〜16:00（要事前予約）</dd></div>
+          </dl>
+          <div class="shop-links"><a href="#" aria-disabled="true">Google Map <span>↗</span></a><a href="#" aria-disabled="true">Instagram <span>↗</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reservation section reveal" id="reservation">
+      <p>Reservation</p><h2>ご予約・事前注文</h2><a class="reservation-button" href="./reservation.html">予約ページへ <span>→</span></a>
+    </section>
+  </main>
+
+  <footer><img src="./assets/temiya-logo.jpg" alt="Temiya 折り鶴ロゴ" /><span>Temiya</span></footer>
+  <script src="./site.js"></script>
+</body>
+</html>

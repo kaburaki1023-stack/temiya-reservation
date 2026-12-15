@@ -1,0 +1,12 @@
+.env
+.env.local
+.env.*.local
+.dev.vars
+.dev.vars.*
+node_modules/
+build/
+.pnpm-store/
+.wrangler/
+Temiya-FIX.mp4
+!.env.example
+.DS_Store

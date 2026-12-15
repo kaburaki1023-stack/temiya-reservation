@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4efe5" />
+  <meta name="description" content="沖縄の押し寿司専門店 Temiyaのご予約・事前注文" />
+  <!-- 秘密鍵をブラウザへ置かず、同一サイトのサーバーAPIを経由します。 -->
+  <meta name="temiya-reservation-api" content="/api" />
+  <title>ご予約・事前注文｜Temiya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./overrides.css?v=3" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="brand-header">
+      <img class="brand-logo" src="./assets/temiya-logo.jpg" alt="Temiya 折り鶴ロゴ" />
+      <div class="brand-word">Temiya</div>
+    </header>
+
+    <nav class="progress" aria-label="予約の進捗">
+      <span class="progress-line"><i id="progressFill"></i></span>
+      <ol>
+        <li class="active"><b>1</b><small>商品</small></li>
+        <li><b>2</b><small>日時</small></li>
+        <li><b>3</b><small>お客様</small></li>
+        <li><b>4</b><small>お支払い</small></li>
+        <li><b>5</b><small>確認</small></li>
+      </ol>
+    </nav>
+
+    <main>
+      <section class="step active" data-step="1">
+        <div class="eyebrow">PRE-ORDER</div>
+        <h1>ご予約・事前注文</h1>
+        <p class="lead">受け取る品をお選びください。</p>
+        <div id="productLists"></div>
+      </section>
+
+      <section class="step" data-step="2">
+        <div class="eyebrow">PICKUP</div>
+        <h1>受取日時</h1>
+        <p class="lead" id="deadlineLead"></p>
+        <div class="field-block">
+          <label for="pickupDate">受取日 <em>必須</em></label>
+          <input type="date" id="pickupDate" required />
+          <p class="field-error" id="dateError"></p>
+        </div>
+        <div class="field-block">
+          <span class="field-label">受取時間 <em>必須</em></span>
+          <div class="time-grid" id="timeGrid"></div>
+          <p class="field-error" id="timeError"></p>
+        </div>
+        <aside class="quiet-note">食材手配およびフードロス削減のため、商品ごとにご予約・キャンセル期限を設けております。ご理解とご協力をお願いいたします。</aside>
+      </section>
+
+      <section class="step" data-step="3">
+        <div class="eyebrow">CUSTOMER</div>
+        <h1>お客様情報</h1>
+        <p class="lead">ご連絡先をご入力ください。</p>
+        <form id="customerForm" novalidate>
+          <div class="field-block"><label for="name">お名前 <em>必須</em></label><input id="name" autocomplete="name" placeholder="手土 ことり" required /><p class="field-error"></p></div>
+          <div class="field-block"><label for="phone">電話番号 <em>必須</em></label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="090-1234-5678" required /><p class="field-error"></p></div>
+          <div class="field-block"><label for="email">メールアドレス <em>必須</em></label><input id="email" type="email" autocomplete="email" inputmode="email" placeholder="example@email.com" required /><p class="field-error"></p></div>
+          <div class="field-block"><label for="notes">ご要望・備考 <span>任意</span></label><textarea id="notes" rows="4" placeholder="アレルギーや受け取りについてのご要望など"></textarea></div>
+        </form>
+      </section>
+
+      <section class="step" data-step="4">
+        <div class="eyebrow">PAYMENT</div>
+        <h1>お支払い方法</h1>
+        <p class="lead">いずれかをお選びください。</p>
+        <div class="payment-options">
+          <label class="choice-card selected"><input type="radio" name="payment" value="cash" checked /><span class="radio-mark"></span><span><strong>店頭で現金払い</strong><small>商品お受け取り時に現金でお支払いください。</small></span></label>
+          <label class="choice-card"><input type="radio" name="payment" value="card" disabled /><span class="radio-mark"></span><span><strong>オンラインクレジットカード決済</strong><small>現在準備中です。</small></span></label>
+        </div>
+        <div class="card-placeholder" id="cardArea" hidden>
+          <div><span>ONLINE PAYMENT</span><strong>カード決済エリア</strong></div>
+          <p>このプロトタイプではカード情報を入力・送信しません。本番ではStripeの安全な決済画面をここに接続します。</p>
+          <span class="secure-note">カード番号はTemiyaのシステムに保存されません</span>
+        </div>
+      </section>
+
+      <section class="step" data-step="5">
+        <div class="eyebrow">CONFIRM</div>
+        <h1>ご予約内容の確認</h1>
+        <p class="lead">内容をご確認のうえ、予約を確定してください。</p>
+        <div id="confirmation"></div>
+      </section>
+
+      <section class="step completion" data-step="6">
+        <img class="completion-logo" src="./assets/temiya-logo.jpg" alt="Temiya 折り鶴ロゴ" />
+        <div class="eyebrow">THANK YOU</div>
+        <h1>ご予約ありがとうございます。</h1>
+        <p id="completionMessage"></p>
+        <div class="reservation-number"><span>ご予約番号</span><strong id="reservationNumber"></strong></div>
+        <p class="completion-note" id="completionNote">予約内容を保存しました。<br>予約番号をお控えください。</p>
+        <button class="text-button" id="showCancelDemo">予約確認・キャンセル画面を見る</button>
+        <button class="secondary-button" id="newOrder">新しく予約する</button>
+      </section>
+
+      <section class="step cancel-view" data-step="7">
+        <div class="eyebrow">RESERVATION</div>
+        <h1>ご予約の確認</h1>
+        <div id="cancelContent"></div>
+      </section>
+    </main>
+
+    <div class="bottom-bar" id="bottomBar">
+      <button class="back-button" id="backButton" aria-label="前の画面へ">戻る</button>
+      <div class="order-total" aria-live="polite"><span id="itemCount">0点</span><strong id="totalPrice">合計 ¥0</strong></div>
+      <button class="primary-button" id="nextButton" disabled>次へ</button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./reservation-config.js?v=3"></script>
+  <script src="./reservation-api.js?v=1"></script>
+  <script src="./app.js?v=5"></script>
+</body>
+</html>
