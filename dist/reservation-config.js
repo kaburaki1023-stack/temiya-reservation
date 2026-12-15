@@ -6,7 +6,7 @@
     { id: 'aburi', category: '単品', name: '炙り押し寿司（8貫）', price: 1300, reserveDays: 2, cancelDays: 2, image: './assets/uploads/products/IMG_4753-web.jpg' },
     { id: 'california', category: '単品', name: '炙りカリフォルニアロール寿司（8貫）', price: 1300, reserveDays: 2, cancelDays: 2, image: './assets/uploads/products/IMG_4749-web.jpg' },
     { id: 'aburiMix', category: '単品', name: '炙り押し寿司&炙りカリフォルニアロール寿司（8貫）', price: 1400, reserveDays: 2, cancelDays: 2, image: 'placeholder-aburi-mix' },
-    { id: 'spicy', category: '単品', name: 'スパイシーツナロール寿司（8貫）', price: 1100, reserveDays: 2, cancelDays: 2, image: './assets/uploads/products/IMG_4751-web.jpg' }
+    { id: 'spicy', category: '単品', name: 'スパイシーツナロール寿司（8貫）', price: 1200, reserveDays: 2, cancelDays: 2, image: './assets/uploads/products/IMG_4751-web.jpg' }
   ];
 
   window.TEMIYA_RESERVATION_CONFIG = Object.freeze({

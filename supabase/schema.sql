@@ -115,7 +115,7 @@ values
   ('aburi', '炙り押し寿司（8貫）', 1300, 2, 2),
   ('california', '炙りカリフォルニアロール寿司（8貫）', 1300, 2, 2),
   ('aburiMix', '炙り押し寿司&炙りカリフォルニアロール寿司（8貫）', 1400, 2, 2),
-  ('spicy', 'スパイシーツナロール寿司（8貫）', 1100, 2, 2)
+  ('spicy', 'スパイシーツナロール寿司（8貫）', 1200, 2, 2)
 on conflict (id) do update set
   name = excluded.name,
   current_price = excluded.current_price,

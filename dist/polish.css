@@ -83,6 +83,41 @@
   gap: 82px;
 }
 
+.product-catalog {
+  width: min(calc(100% - 48px), 900px);
+  margin: 88px auto 0;
+}
+
+.product-catalog > p {
+  margin: 0 0 18px;
+  color: var(--red);
+  font: 400 13px "Cormorant Garamond", serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.product-catalog ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.product-catalog li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.product-catalog li span:last-child {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 .product > div:last-child {
   min-width: 0;
 }
@@ -195,6 +230,52 @@
   max-height: 260px;
 }
 
+.faq {
+  padding-top: 88px;
+  padding-bottom: 104px;
+  background: rgba(232, 224, 212, .5);
+}
+
+.faq-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faq h2 {
+  margin: 0 0 42px;
+  font: 300 23px/1.9 "Noto Serif JP", serif;
+  letter-spacing: .08em;
+}
+
+.faq dl {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.faq dl > div {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.faq dt {
+  font: 400 15px/1.8 "Noto Serif JP", serif;
+  letter-spacing: .03em;
+}
+
+.faq dd {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 2;
+}
+
+footer a {
+  margin-top: 14px;
+  color: var(--ink);
+  font: 400 13px "Cormorant Garamond", serif;
+  letter-spacing: .14em;
+  text-decoration: none;
+}
+
 .reveal {
   transition-duration: .55s;
 }
@@ -244,6 +325,21 @@ button:focus-visible {
 
   .product-list {
     gap: 104px;
+  }
+
+  .product-catalog {
+    margin-top: 112px;
+  }
+
+  .faq dl > div {
+    display: grid;
+    grid-template-columns: minmax(220px, .8fr) minmax(0, 1.2fr);
+    gap: 64px;
+    align-items: start;
+  }
+
+  .faq dd {
+    margin-top: 0;
   }
 
   .product-photo--30,

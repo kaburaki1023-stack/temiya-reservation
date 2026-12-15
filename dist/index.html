@@ -11,6 +11,42 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./site.css" />
   <link rel="stylesheet" href="./polish.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "押し寿司屋 Temiya",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "高原5-1-47",
+      "addressLocality": "沖縄市",
+      "addressRegion": "沖縄県",
+      "addressCountry": "JP"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 26.324805,
+      "longitude": 127.822874
+    },
+    "servesCuisine": "寿司",
+    "sameAs": [
+      "https://www.instagram.com/temiya_oshizushiya/"
+    ],
+    "hasMenu": {
+      "@type": "Menu",
+      "name": "Temiya ご予約メニュー",
+      "hasMenuItem": [
+        {"@type": "MenuItem", "name": "Temiya特製オードブル", "offers": {"@type": "Offer", "price": "6000", "priceCurrency": "JPY"}},
+        {"@type": "MenuItem", "name": "押し寿司オードブル30貫", "offers": {"@type": "Offer", "price": "5000", "priceCurrency": "JPY"}},
+        {"@type": "MenuItem", "name": "押し寿司&ロール寿司48貫", "offers": {"@type": "Offer", "price": "7000", "priceCurrency": "JPY"}},
+        {"@type": "MenuItem", "name": "炙り押し寿司（8貫）", "offers": {"@type": "Offer", "price": "1300", "priceCurrency": "JPY"}},
+        {"@type": "MenuItem", "name": "炙りカリフォルニアロール寿司（8貫）", "offers": {"@type": "Offer", "price": "1300", "priceCurrency": "JPY"}},
+        {"@type": "MenuItem", "name": "炙り押し寿司&炙りカリフォルニアロール寿司（8貫）", "offers": {"@type": "Offer", "price": "1400", "priceCurrency": "JPY"}},
+        {"@type": "MenuItem", "name": "スパイシーツナロール寿司（8貫）", "offers": {"@type": "Offer", "price": "1200", "priceCurrency": "JPY"}}
+      ]
+    }
+  }
+  </script>
 </head>
 <body>
   <div class="intro" id="intro" aria-hidden="true">
@@ -57,6 +93,18 @@
         <article class="product product--portrait reveal"><div class="photo-slot product-photo product-photo--special" data-image-key="product-special"><img src="./assets/uploads/products/IMG_4483.JPG" alt="Temiya特製オードブル" /></div><div><small>03</small><h3>Temiya特製オードブル</h3><p>大切な席を、ひとつ華やかに。</p></div></article>
         <article class="product reverse product--portrait reveal"><div class="photo-slot product-photo product-photo--8" data-image-key="product-8"><img src="./assets/uploads/products/IMG_3085-web.jpg" alt="Temiyaの押し寿司8貫セット" /></div><div><small>04</small><h3>押し寿司8貫セット</h3><p>手土産にも、いつもの食卓にも。</p></div></article>
       </div>
+      <div class="product-catalog reveal" aria-label="商品と価格">
+        <p>Menu</p>
+        <ul>
+          <li><span>Temiya特製オードブル</span><span>6,000円</span></li>
+          <li><span>押し寿司オードブル30貫</span><span>5,000円</span></li>
+          <li><span>押し寿司&amp;ロール寿司48貫</span><span>7,000円</span></li>
+          <li><span>炙り押し寿司（8貫）</span><span>1,300円</span></li>
+          <li><span>炙りカリフォルニアロール寿司（8貫）</span><span>1,300円</span></li>
+          <li><span>炙り押し寿司&amp;炙りカリフォルニアロール寿司（8貫）</span><span>1,400円</span></li>
+          <li><span>スパイシーツナロール寿司（8貫）</span><span>1,200円</span></li>
+        </ul>
+      </div>
     </section>
 
     <section class="handwork section" id="handwork">
@@ -75,13 +123,28 @@
         <div class="photo-slot shop-photo reveal" data-image-key="shop-exterior"><span>店舗写真</span></div>
         <div class="shop-info reveal">
           <h2>Temiya</h2>
-          <p class="shop-notice">完全予約制（事前注文のみ）。<br>店頭での一般販売は行っていません。</p>
+          <p class="shop-notice">完全予約制（事前注文のみ）。<br>こちらは予約品の受け渡し場所です。店頭での一般販売は行っていません。</p>
           <dl>
-            <div><dt>Address</dt><dd>住所準備中</dd></div>
+            <div><dt>Address</dt><dd>沖縄県沖縄市高原5-1-47</dd></div>
             <div><dt>Pickup</dt><dd>受取時間 11:00〜16:00（要事前予約）</dd></div>
+            <div><dt>Stockist</dt><dd>うるマルシェでも販売しています（月曜定休）</dd></div>
           </dl>
-          <div class="shop-links"><a href="#" aria-disabled="true">Google Map <span>↗</span></a><a href="#" aria-disabled="true">Instagram <span>↗</span></a></div>
+          <div class="shop-links"><a href="#" aria-disabled="true">Google Map <span>↗</span></a><a href="https://www.instagram.com/temiya_oshizushiya/" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a></div>
         </div>
+      </div>
+    </section>
+
+    <section class="faq section" id="faq">
+      <div class="section-label reveal"><span>05</span> FAQ</div>
+      <div class="faq-inner">
+        <h2 class="reveal">よくあるご質問</h2>
+        <dl>
+          <div class="reveal"><dt>店頭販売はありますか？</dt><dd>店頭での一般販売はありません。Webでご予約いただいた商品の受け渡しと、うるマルシェでの販売を行っています。</dd></div>
+          <div class="reveal"><dt>注文方法を教えてください。</dt><dd>Web予約ページ、またはInstagramのDMからご注文いただけます。</dd></div>
+          <div class="reveal"><dt>何日前まで注文できますか？</dt><dd>商品ごとに異なります。Temiya特製オードブルは4日前、30貫・48貫は3日前、単品商品は2日前までにご予約ください。</dd></div>
+          <div class="reveal"><dt>受け取り場所と時間を教えてください。</dt><dd>沖縄県沖縄市高原5-1-47で、11:00〜16:00にお受け取りいただけます。事前予約をお願いいたします。</dd></div>
+          <div class="reveal"><dt>うるマルシェでも買えますか？</dt><dd>はい、うるマルシェでも販売しています。月曜日は定休日です。</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -90,7 +153,7 @@
     </section>
   </main>
 
-  <footer><img src="./assets/temiya-logo.jpg" alt="Temiya 折り鶴ロゴ" /><span>Temiya</span></footer>
+  <footer><img src="./assets/temiya-logo.jpg" alt="Temiya 折り鶴ロゴ" /><span>Temiya</span><a href="https://www.instagram.com/temiya_oshizushiya/" target="_blank" rel="noopener noreferrer">Instagram</a></footer>
   <script src="./site.js"></script>
 </body>
 </html>
