@@ -32,3 +32,21 @@
 .time-button {
   min-height: 46px;
 }
+.completion-summary {
+  width: min(100%, 430px);
+  margin: 0 auto;
+  padding: 4px 0 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.completion-summary .summary-section { padding: 16px 0; }
+
+.completion-warning {
+  padding: 16px;
+  border: 1px solid rgba(165, 43, 47, .28);
+  background: rgba(165, 43, 47, .055);
+  color: #633b3a !important;
+}
+
+.completion-warning strong { font-size: 14px; }

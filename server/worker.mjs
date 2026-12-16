@@ -19,7 +19,9 @@ const ERROR_MESSAGES = {
   DUPLICATE_ITEM: '同じ商品が重複しています。',
   PRODUCT_NOT_AVAILABLE: '現在お選びいただけない商品が含まれています。',
   RESERVATION_DEADLINE_PASSED: 'この商品の予約期限を過ぎています。',
-  DAILY_LIMIT_REACHED: 'この日は受付上限に達しています。別の日をお選びください。'
+  DAILY_LIMIT_REACHED: 'この日は受付上限に達しています。別の日をお選びください。',
+  RESERVATION_NOT_FOUND: '予約情報を確認できませんでした。',
+  CANCELLATION_DEADLINE_PASSED: 'オンラインでのキャンセル受付期限を過ぎています。'
 };
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -84,7 +86,7 @@ function yen(amount) {
 }
 
 function paymentLabel(method) {
-  return method === 'cash' ? '店頭で現金払い' : 'オンラインクレジットカード決済';
+  return method === 'cash' ? '受け取り時に現金払い' : '未対応のお支払い方法';
 }
 
 async function finishAdminNotification(env, reservationId, providerId = null, error = null) {
@@ -163,7 +165,7 @@ async function parseRequestJson(request) {
 async function createReservation(request, env) {
   const body = await parseRequestJson(request);
   if (body.paymentMethod !== 'cash') {
-    return json({ code: 'STRIPE_NOT_CONNECTED', message: 'オンライン決済は現在準備中です。' }, 501);
+    return json({ code: 'INVALID_PAYMENT_METHOD', message: 'お支払いは受け取り時の現金払いのみです。' }, 400);
   }
   if (!UUID_PATTERN.test(body.requestKey || '')) {
     return json({ code: 'INVALID_REQUEST_KEY', message: '予約情報を更新してから、もう一度お試しください。' }, 400);
@@ -186,6 +188,14 @@ async function createReservation(request, env) {
   const reservation = rows?.[0];
   if (!reservation) throw Object.assign(new Error('DATABASE_ERROR'), { code: 'DATABASE_ERROR' });
 
+  const cancellationToken = await supabaseRpc(env, 'get_reservation_cancellation_token', {
+    p_reservation_id: reservation.reservation_id,
+    p_request_key: body.requestKey
+  });
+  if (!UUID_PATTERN.test(cancellationToken || '')) {
+    throw Object.assign(new Error('DATABASE_ERROR'), { code: 'DATABASE_ERROR' });
+  }
+
   const adminNotification = await notifyAdmin(env, reservation.reservation_id).catch(() => ({ sent: false }));
 
   // 独自ドメイン取得までは、お客様向け確認メールを送信しません。
@@ -194,9 +204,24 @@ async function createReservation(request, env) {
     reservationNumber: reservation.reservation_number,
     totalAmount: reservation.total_amount,
     cancelDeadline: reservation.cancel_deadline,
+    cancellationToken,
     confirmationEmailSent: false,
     adminNotificationSent: adminNotification.sent === true
   }, 201);
+}
+
+async function cancelReservation(request, env) {
+  const body = await parseRequestJson(request);
+  if (!UUID_PATTERN.test(body.reservationId || '') || !UUID_PATTERN.test(body.cancellationToken || '')) {
+    return json({ code: 'INVALID_CANCEL_REQUEST', message: '予約情報を確認できませんでした。' }, 400);
+  }
+  const rows = await supabaseRpc(env, 'cancel_reservation', {
+    p_reservation_id: body.reservationId,
+    p_cancellation_token: body.cancellationToken
+  });
+  const reservation = rows?.[0];
+  if (!reservation) throw Object.assign(new Error('DATABASE_ERROR'), { code: 'DATABASE_ERROR' });
+  return json({ reservationNumber: reservation.reservation_number, reservationStatus: reservation.reservation_status });
 }
 
 async function availability(request, env) {
@@ -213,7 +238,7 @@ async function availability(request, env) {
 function errorResponse(error) {
   const code = error?.code || 'SERVER_ERROR';
   const status = code === 'DAILY_LIMIT_REACHED' ? 409
-    : code === 'RESERVATION_DEADLINE_PASSED' || code === 'INVALID_ITEM' ? 422
+    : code === 'RESERVATION_DEADLINE_PASSED' || code === 'INVALID_ITEM' || code === 'CANCELLATION_DEADLINE_PASSED' ? 422
       : code === 'INVALID_JSON' || code === 'REQUEST_TOO_LARGE' ? 400 : 500;
   const message = ERROR_MESSAGES[code]
     || (code === 'INVALID_JSON' ? '送信内容が正しくありません。' : null)
@@ -234,6 +259,10 @@ export default {
         if (request.method !== 'GET') return json({ code: 'METHOD_NOT_ALLOWED', message: 'Method not allowed' }, 405);
         return await availability(request, env);
       }
+      if (url.pathname === '/api/cancellations') {
+        if (request.method !== 'POST') return json({ code: 'METHOD_NOT_ALLOWED', message: 'Method not allowed' }, 405);
+        return await cancelReservation(request, env);
+      }
       return env.ASSETS.fetch(request);
     } catch (error) {
       return errorResponse(error);
@@ -241,4 +270,4 @@ export default {
   }
 };
 
-export { availability, createReservation, errorResponse, notifyAdmin, supabaseGet, supabaseRpc };
+export { availability, cancelReservation, createReservation, errorResponse, notifyAdmin, supabaseGet, supabaseRpc };

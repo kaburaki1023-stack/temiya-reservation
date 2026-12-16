@@ -81,8 +81,8 @@ test('database and request key prevent duplicate reservations', () => {
   assert.match(migration, /where r\.client_request_id = p_request_key/);
 });
 
-test('unfinished online card payment cannot be selected in the customer form', () => {
-  assert.match(reservationHtml, /name="payment" value="card" disabled/);
-  assert.match(reservationHtml, /オンラインクレジットカード決済/);
-  assert.match(reservationHtml, /現在準備中です。/);
+test('customer form offers cash payment only', () => {
+  assert.match(reservationHtml, /受け取り時に現金払い/);
+  assert.doesNotMatch(reservationHtml, /value="card"/);
+  assert.doesNotMatch(reservationHtml, /Stripe/);
 });

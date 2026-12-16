@@ -29,5 +29,22 @@
     return { mode: 'live', ...body };
   }
 
-  window.TemiyaReservationApi = Object.freeze({ saveReservation, getAvailability, isConfigured: Boolean(apiBase) });
+  async function cancelReservation(reservationId, cancellationToken) {
+    if (!apiBase) throw new Error('キャンセル機能は現在利用できません。');
+    const response = await fetch(`${apiBase}/cancellations`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ reservationId, cancellationToken })
+    });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const error = new Error(body.message || '予約をキャンセルできませんでした。');
+      error.code = body.code || 'RESERVATION_CANCEL_FAILED';
+      throw error;
+    }
+    return { mode: 'live', ...body };
+  }
+
+  window.TemiyaReservationApi = Object.freeze({ saveReservation, getAvailability, cancelReservation, isConfigured: Boolean(apiBase) });
 })();

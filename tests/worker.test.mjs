@@ -30,8 +30,11 @@ test('availability is read through the server-side Supabase RPC', async () => {
 test('cash reservation is saved and email remains disabled', async () => {
   let calls = 0;
   let rpcPayload;
-  globalThis.fetch = async (_url, options) => {
+  globalThis.fetch = async (url, options) => {
     calls += 1;
+    if (String(url).endsWith('/rpc/get_reservation_cancellation_token')) {
+      return Response.json('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa');
+    }
     rpcPayload = JSON.parse(options.body);
     return Response.json([{ reservation_id: '11111111-1111-4111-8111-111111111111', reservation_number: 'TM-20261010-111111', total_amount: 5000, cancel_deadline: '2026-10-08' }]);
   };
@@ -45,17 +48,18 @@ test('cash reservation is saved and email remains disabled', async () => {
   assert.equal(response.status, 201);
   assert.equal(body.reservationNumber, 'TM-20261010-111111');
   assert.equal(body.confirmationEmailSent, false);
+  assert.equal(body.cancellationToken, 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa');
   assert.equal(rpcPayload.p_payment_method, 'cash');
   assert.equal(rpcPayload.p_request_key, '11111111-1111-4111-8111-111111111111');
   assert.deepEqual(rpcPayload.p_items, [{ product_id: 'sushi-30', quantity: 1 }]);
-  assert.equal(calls, 1, 'メールAPI等を呼び出さない');
+  assert.equal(calls, 2, '予約作成とキャンセルトークン取得だけを行う');
 });
 
-test('online payment is not sent to Supabase before Stripe is connected', async () => {
+test('online payment is rejected because cash is the only payment method', async () => {
   globalThis.fetch = async () => { throw new Error('must not be called'); };
   const env = { SUPABASE_URL: 'https://project.supabase.co', SUPABASE_SECRET_KEY: 'server-only' };
   const request = new Request('https://temiya.test/api/reservations', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ paymentMethod: 'online_card' }) });
-  assert.equal((await worker.fetch(request, env)).status, 501);
+  assert.equal((await worker.fetch(request, env)).status, 400);
 });
 
 test('database errors do not leak server details', async () => {
@@ -99,7 +103,7 @@ test('admin notification contains reservation details and only targets the admin
   assert.match(email.text, /× 2/);
   assert.match(email.text, /2,600円/);
   assert.match(email.text, /2026-10-10 12:00/);
-  assert.match(email.text, /店頭で現金払い/);
+  assert.match(email.text, /受け取り時に現金払い/);
   assert.match(email.text, /予約 花子/);
   assert.match(email.text, /090-1234-5678/);
   assert.equal(resendRequest.options.headers['Idempotency-Key'], 'temiya-admin-notification-11111111-1111-4111-8111-111111111111');
@@ -128,6 +132,7 @@ test('admin notification failure does not undo a saved reservation', async () =>
       reservation_id: '22222222-2222-4222-8222-222222222222', reservation_number: 'TM-20261011-222222',
       total_amount: 1300, cancel_deadline: '2026-10-09'
     }]);
+    if (value.endsWith('/rpc/get_reservation_cancellation_token')) return Response.json('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb');
     if (value.endsWith('/rpc/claim_admin_notification')) return Response.json(true);
     if (value.includes('/rest/v1/reservations?')) return Response.json([{
       id: '22222222-2222-4222-8222-222222222222', reservation_number: 'TM-20261011-222222',
@@ -155,6 +160,29 @@ test('admin notification failure does not undo a saved reservation', async () =>
   assert.equal(body.reservationNumber, 'TM-20261011-222222');
   assert.equal(body.adminNotificationSent, false);
   assert.equal(body.confirmationEmailSent, false);
+});
+
+test('cancellation API updates the matching reservation through a server-side RPC', async () => {
+  let payload;
+  globalThis.fetch = async (url, options) => {
+    assert.match(String(url), /\/rpc\/cancel_reservation$/);
+    payload = JSON.parse(options.body);
+    return Response.json([{ reservation_number: 'TM-20261010-111111', reservation_status: 'cancelled' }]);
+  };
+  const env = { SUPABASE_URL: 'https://project.supabase.co', SUPABASE_SECRET_KEY: 'server-only' };
+  const response = await worker.fetch(new Request('https://temiya.test/api/cancellations', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      reservationId: '11111111-1111-4111-8111-111111111111',
+      cancellationToken: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+    })
+  }), env);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { reservationNumber: 'TM-20261010-111111', reservationStatus: 'cancelled' });
+  assert.deepEqual(payload, {
+    p_reservation_id: '11111111-1111-4111-8111-111111111111',
+    p_cancellation_token: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+  });
 });
 
 test('missing or malformed request key is rejected before database access', async () => {

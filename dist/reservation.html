@@ -72,15 +72,9 @@
       <section class="step" data-step="4">
         <div class="eyebrow">PAYMENT</div>
         <h1>お支払い方法</h1>
-        <p class="lead">いずれかをお選びください。</p>
+        <p class="lead">お支払いは、商品お受け取り時の現金払いです。</p>
         <div class="payment-options">
-          <label class="choice-card selected"><input type="radio" name="payment" value="cash" checked /><span class="radio-mark"></span><span><strong>店頭で現金払い</strong><small>商品お受け取り時に現金でお支払いください。</small></span></label>
-          <label class="choice-card"><input type="radio" name="payment" value="card" disabled /><span class="radio-mark"></span><span><strong>オンラインクレジットカード決済</strong><small>現在準備中です。</small></span></label>
-        </div>
-        <div class="card-placeholder" id="cardArea" hidden>
-          <div><span>ONLINE PAYMENT</span><strong>カード決済エリア</strong></div>
-          <p>このプロトタイプではカード情報を入力・送信しません。本番ではStripeの安全な決済画面をここに接続します。</p>
-          <span class="secure-note">カード番号はTemiyaのシステムに保存されません</span>
+          <div class="choice-card selected"><span class="radio-mark"></span><span><strong>受け取り時に現金払い</strong><small>カード決済・オンライン決済には対応していません。</small></span></div>
         </div>
       </section>
 
@@ -97,8 +91,9 @@
         <h1>ご予約ありがとうございます。</h1>
         <p id="completionMessage"></p>
         <div class="reservation-number"><span>ご予約番号</span><strong id="reservationNumber"></strong></div>
-        <p class="completion-note" id="completionNote">予約内容を保存しました。<br>予約番号をお控えください。</p>
-        <button class="text-button" id="showCancelDemo">予約確認・キャンセル画面を見る</button>
+        <div class="completion-summary" id="completionSummary"></div>
+        <p class="completion-note completion-warning" id="completionNote">確認メールは送信されません。<br><strong>この画面を保存してください。</strong></p>
+        <button class="text-button" id="showCancelDemo">この予約を確認・キャンセルする</button>
         <button class="secondary-button" id="newOrder">新しく予約する</button>
       </section>
 
@@ -117,7 +112,7 @@
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="./reservation-config.js?v=3"></script>
-  <script src="./reservation-api.js?v=1"></script>
-  <script src="./app.js?v=5"></script>
+  <script src="./reservation-api.js?v=2"></script>
+  <script src="./app.js?v=6"></script>
 </body>
 </html>
